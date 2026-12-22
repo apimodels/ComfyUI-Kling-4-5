@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-kling-4-5"
 description = "Zero-VRAM ComfyUI custom nodes for Kuaishou Kling 4.5 (Kling 4.5 Preview): 3-45s single-pass native-audio video, First/Last Frame IMAGE tensor I2V, 2D Anime 4-Beat Sakuga Builder, and 480p-to-1080p frame-locked draft_task_id upgrade."
-version = "1.1.0"
+version = "1.1.1"
 license = { text = "MIT" }
 dependencies = []
 

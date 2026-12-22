@@ -2,6 +2,8 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [ComfyUI 完整指南](https://apimodels.app/zh/kling-4-5-comfyui) · [二次元动漫在线工作台](https://apimodels.app/zh/kling-4-5-anime) · [API 文档](https://apimodels.app/zh/docs/kling-4-5)
 
+> **想一个包用上全部模型？** 安装 [ComfyUI-APIMODELS](https://github.com/apimodels/ComfyUI-APIMODELS)：APIMODELS 的全部图片和视频模型（包括 Kling 4.5）都在一个下拉框里。本包继续保留，提供 Kling 4.5 的专用节点。
+
 零第三方 Python 依赖的 **可灵 Kling 4.5（海外官方名 Kling 4.5 Preview）ComfyUI 自定义节点**——支持在 Mac / Windows / Linux 本地 **0 GB 显存开销** 直接把 ComfyUI 画布里的 `IMAGE` 张量连入 **3–45 秒一镜到底有声视频**、**二次元四拍打斗 Sakuga 生成器**，以及 **480p 草稿（$0.065/秒）一键原帧升格 1080p 正片（`draft_task_id`）**。
 
 > **Kling 4.5 开源了吗？有本地 `.safetensors` 权重吗？**
@@ -23,6 +25,10 @@ cd ComfyUI/custom_nodes
 git clone https://github.com/apimodels/ComfyUI-Kling-4-5.git
 # 重启 ComfyUI 即可在 Kling 4.5 (Preview) 分类下找到节点
 ```
+
+## 网络说明：国内不开代理也能用（v1.1.1 起）
+
+每个请求都会自动重试；主线路 `api.apimodels.app` 没有回应时，节点会自己改走备用线路 `apimodels.app` 和 `cn.apimodels.app`，下载结果文件也一样。同一个任务不会被重复提交，也不会重复扣费。不需要任何设置，升级到 v1.1.1 即可。
 
 ## 相关资源
 

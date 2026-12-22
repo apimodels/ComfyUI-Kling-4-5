@@ -20,10 +20,15 @@ import json
 import os
 import tempfile
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
+
+try:
+    from . import apimodels_net as net
+except ImportError:  # nodes.py run on its own (self-test)
+    import apimodels_net as net  # type: ignore
+
+USER_AGENT = "ComfyUI-Kling-4-5/1.1.1"
 
 DEFAULT_ENDPOINT = "https://api.apimodels.app/v1/video/generations"
 MODELS = ["kling-4.5", "kling-4.5-preview"]
@@ -118,22 +123,8 @@ def _submit_and_poll(
     download_mp4: bool = True,
 ) -> Tuple[str, str, str]:
     validate_kling45_request(body)
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(body).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "ComfyUI-Kling-4-5/1.0.0",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            created = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Kling 4.5 submit HTTP {exc.code}: {detail}") from exc
+    # Retries, the backup addresses and "never submit the same generation twice" are in apimodels_net.py.
+    created = net.submit(endpoint, api_key, body, USER_AGENT)
 
     data = created.get("data") or created
     task_id = str(data.get("taskId") or data.get("task_id") or "")
@@ -144,12 +135,7 @@ def _submit_and_poll(
     video_url = ""
     while time.time() < deadline:
         time.sleep(poll_interval_sec)
-        poll_req = urllib.request.Request(
-            f"{endpoint}?task_id={task_id}",
-            headers={"Authorization": f"Bearer {api_key}", "User-Agent": "ComfyUI-Kling-4-5/1.0.0"},
-        )
-        with urllib.request.urlopen(poll_req, timeout=30) as resp:
-            polled = json.loads(resp.read().decode("utf-8"))
+        polled = net.get_json(f"{endpoint}?task_id={task_id}", api_key, USER_AGENT, patience=180)
         pdata = polled.get("data") or polled
         state = str(pdata.get("state") or pdata.get("status") or "").lower()
         if state in ("completed", "succeeded", "success"):
@@ -165,7 +151,7 @@ def _submit_and_poll(
     if download_mp4 and video_url:
         res_tag = "1080p_upgrade" if body.get("draft_task_id") else str(body.get("resolution", "mp4"))
         target = _output_dir() / f"kling45_{res_tag}_{task_id}.mp4"
-        urllib.request.urlretrieve(video_url, str(target))
+        net.download(video_url, USER_AGENT, timeout=120, to_path=str(target))
         local_path = str(target)
 
     return (video_url, local_path, task_id)

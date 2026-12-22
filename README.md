@@ -2,6 +2,8 @@
 
 [简体中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [ComfyUI Setup Guide](https://apimodels.app/kling-4-5-comfyui) · [Interactive 2D Anime Studio](https://apimodels.app/kling-4-5-anime) · [API Docs](https://apimodels.app/docs/kling-4-5)
 
+> **One pack for every model:** [ComfyUI-APIMODELS](https://github.com/apimodels/ComfyUI-APIMODELS) puts all APIMODELS image and video models, Kling 4.5 included, behind one model dropdown. Install that one if you use more than one model; this pack stays for its Kling 4.5-specific nodes.
+
 Zero-dependency **ComfyUI custom nodes** for Kuaishou's **Kling 4.5** (officially released in English as **Kling 4.5 Preview**, model IDs `kling-4.5` and permanent alias `kling-4.5-preview`) — bringing **3–45 second single-pass native-audio video**, **ComfyUI `IMAGE` tensor First/Last Frame control**, **4-Beat 2D Anime Sakuga fight prompting**, and **frame-locked 480p-to-1080p `draft_task_id` promotion** directly into any local or cloud ComfyUI canvas with **0 GB local VRAM overhead**.
 
 > **Is Kling 4.5 open-source (local `.safetensors` / GGUF weights)?**
@@ -39,6 +41,10 @@ git clone https://github.com/apimodels/ComfyUI-Kling-4-5.git
 3. **Node input**: paste your `sk_...` key from [apimodels.app/console/api-keys](https://apimodels.app/console/api-keys) into the `api_key` widget. New accounts receive **$0.20 free trial credit** (enough to render one 3-second 480p draft at **$0.195**).
 
 ---
+
+## Networks where the API is hard to reach, e.g. mainland China without a VPN (v1.1.1+)
+
+Every request is retried, and when `api.apimodels.app` does not answer, the nodes switch by themselves to our backup addresses `apimodels.app` and `cn.apimodels.app`; result downloads do the same. A generation is never submitted, or charged, twice. Nothing to set up: update to v1.1.1.
 
 ## Transparent Pay-As-You-Go Pricing & Sample-First Savings (`$0.00` on Failures)
 
